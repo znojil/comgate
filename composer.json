@@ -1,6 +1,6 @@
 {
 	"name": "znojil/comgate",
-	"description": "📦 A simple and modern PHP library for communicating with the Comgate API.",
+	"description": "💸 A simple and modern PHP library for communicating with the Comgate API.",
 	"keywords": ["comgate", "czech", "api", "sdk", "client", "money", "payment", "gateway"],
 	"type": "library",
 	"license": "MIT",
