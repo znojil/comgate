@@ -23,7 +23,7 @@ final readonly class PaymentStatusDTO{
 		public ?string $name,
 		public ?string $phone,
 		public string $transId,
-		public ?Enum\PaymentStatus $status,
+		public Enum\PaymentStatus $status,
 		public ?string $payerName,
 		public ?string $payerAcc,
 		public ?int $fee,
