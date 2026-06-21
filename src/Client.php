@@ -18,6 +18,7 @@ final class Client{
 	 * @template TResponse
 	 * @param Http\Request<TResponse> $request
 	 * @return TResponse
+	 * @throws Exception\ApiException
 	 * @throws Exception\ServerException
 	 * @throws Exception\ClientException
 	 * @throws Exception\ResponseException if request not successful
@@ -47,6 +48,32 @@ final class Client{
 		}
 
 		return $request->createResponse($response);
+	}
+
+	/**
+	 * @template TResponse
+	 * @param Http\ServerRequest<Http\Request<TResponse>> $request
+	 * @return TResponse
+	 * @throws Exception\InvalidArgumentException if credentials are invalid or required data is missing
+	 * @throws Exception\ApiException
+	 * @throws Exception\ServerException
+	 * @throws Exception\ClientException
+	 * @throws Exception\ResponseException if request not successful
+	 */
+	public function accept(Http\ServerRequest $request, ?\Psr\Http\Message\ServerRequestInterface $serverRequest = null): mixed{
+		$serverRequest ??= \Znojil\Http\Message\ServerRequest::fromGlobals();
+
+		$data = $serverRequest->getParsedBody();
+
+		if(
+			!is_array($data)
+			|| ($data['merchant'] ?? null) !== $this->config->merchant
+			|| ($data['secret'] ?? null) !== $this->config->secret
+		){
+			throw new Exception\InvalidArgumentException('Invalid authentication credentials.');
+		}
+
+		return $this->send($request->toRequest($serverRequest));
 	}
 
 }

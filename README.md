@@ -93,6 +93,29 @@ class MyCustomHttpClient implements ComgateHttpClient{
 $client = new Client($config, new MyCustomHttpClient);
 ```
 
+### 5. Handling Push Notifications
+
+Comgate sends a push notification (HTTP POST) to your server when a payment status changes. Use `Client::accept()` to authenticate and process it:
+
+```php
+use Znojil\Comgate\ServerRequest\PaymentStatusServerRequest;
+
+$status = $client->accept(new PaymentStatusServerRequest);
+
+$status->transId; // AB12-CD34-EF56
+$status->status; // PaymentStatus enum
+$status->price; // int (cents)
+$status->curr; // Currency enum
+```
+
+`accept()` automatically validates the `merchant` and `secret` from the request body against your `Config`. If they do not match, an `InvalidArgumentException` is thrown.
+
+You can also inject a PSR-7 `ServerRequestInterface` manually — useful in frameworks that provide it:
+
+```php
+$status = $client->accept(new PaymentStatusServerRequest, $psrServerRequest);
+```
+
 ## ⚠️ Error Handling
 
 The client throws exceptions to help you identify the issue:

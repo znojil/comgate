@@ -14,7 +14,8 @@ require __DIR__ . '/../bootstrap.php';
  */
 final class ClientTest extends \Tester\TestCase{
 
-	use \Znojil\Comgate\Tests\Fixtures\PaymentDTOGetter;
+	use Comgate\Tests\Fixtures\PaymentDTOGetter;
+	use Comgate\Tests\Fixtures\ServerRequestMocker;
 
 	protected function tearDown(): void{
 		parent::tearDown();
@@ -83,6 +84,46 @@ final class ClientTest extends \Tester\TestCase{
 				->send(new Comgate\Request\StatusRequest('ABC-123')),
 			Comgate\Exception\ApiException::class,
 			'Unauthorized access!'
+		);
+	}
+
+	public function testAccept(): void{
+		$httpClient = \Mockery::mock(Comgate\Http\Client::class);
+		$httpClient->shouldReceive('send')
+			->once()
+			->andReturn(new Response(200, body: 'test=false&price=10000&curr=CZK&label=Order+%231234&refId=order-1234&email=john%40example.com&transId=AB12-CD34-EF56&status=PAID&merchant=0123&secret=my-secret'));
+
+		$result = (new Comgate\Client(new Comgate\Config('0123', 'my-secret', false), $httpClient))
+			->accept(
+				new Comgate\ServerRequest\PaymentStatusServerRequest,
+				$this->mockServerRequest(['merchant' => '0123', 'secret' => 'my-secret', 'transId' => 'AB12-CD34-EF56'])
+			);
+
+		Assert::type(Comgate\DTO\PaymentStatusDTO::class, $result);
+		Assert::same('AB12-CD34-EF56', $result->transId);
+	}
+
+	public function testAcceptBodyNotArray(): void{
+		Assert::exception(
+			fn() => (new Comgate\Client(new Comgate\Config('0123', 'my-secret', false)))
+				->accept(
+					new Comgate\ServerRequest\PaymentStatusServerRequest,
+					$this->mockServerRequest(null)
+				),
+			Comgate\Exception\InvalidArgumentException::class,
+			'Invalid authentication credentials.'
+		);
+	}
+
+	public function testAcceptInvalidCredentials(): void{
+		Assert::exception(
+			fn() => (new Comgate\Client(new Comgate\Config('0123', 'my-secret', false)))
+				->accept(
+					new Comgate\ServerRequest\PaymentStatusServerRequest,
+					$this->mockServerRequest(['merchant' => 'wrong', 'secret' => 'wrong', 'transId' => 'AB12-CD34-EF56'])
+				),
+			Comgate\Exception\InvalidArgumentException::class,
+			'Invalid authentication credentials.'
 		);
 	}
 
