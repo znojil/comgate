@@ -1,9 +1,9 @@
 # Znojil Comgate
 
-[![Latest Stable Version](https://poser.pugx.org/znojil/comgate/v/stable)](https://github.com/znojil/comgate/releases)
-[![PHP Version Require](https://poser.pugx.org/znojil/comgate/require/php)](https://packagist.org/packages/znojil/comgate)
-[![License](https://poser.pugx.org/znojil/comgate/license)](LICENSE)
-[![Tests](https://github.com/znojil/comgate/actions/workflows/tests.yml/badge.svg)](https://github.com/znojil/comgate/actions)
+[![Latest Stable Version](https://img.shields.io/packagist/v/znojil/comgate)](https://packagist.org/packages/znojil/comgate)
+[![PHP Version Require](https://img.shields.io/packagist/dependency-v/znojil/comgate/php)](https://packagist.org/packages/znojil/comgate)
+[![License](https://img.shields.io/packagist/l/znojil/comgate)](LICENSE)
+[![Tests](https://github.com/znojil/comgate/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/znojil/comgate/actions/workflows/tests.yml)
 
 A simple and modern PHP library for communicating with the [Comgate payment gateway API](https://apidoc.comgate.cz/api/post/).
 
