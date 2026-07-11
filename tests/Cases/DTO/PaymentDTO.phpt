@@ -24,7 +24,7 @@ final class PaymentDTOTest extends \Tester\TestCase{
 		Assert::same('ref-1', $dto->refId);
 		Assert::same('John Doe', $dto->fullName);
 		Assert::same('mail@example.com', $dto->email);
-		Assert::same(Enum\MethodGroup::All->value, $dto->method);
+		Assert::same('ALL', $dto->method);
 	}
 
 	public function testAcceptsStringCurrency(): void{

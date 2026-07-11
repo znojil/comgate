@@ -35,8 +35,8 @@ final class ClientTest extends \Tester\TestCase{
 				\Mockery::on(function (array $data): bool{
 					return (array_key_exists('merchant', $data) && $data['merchant'] === '0123')
 						&& (array_key_exists('secret', $data) && $data['secret'] === 'my-secret')
-						&& (array_key_exists('type', $data) && $data['type'] === Comgate\Enum\DataFormatType::Json->value)
-						&& (array_key_exists('lang', $data) && $data['lang'] === Comgate\Enum\Lang::Czech->value)
+						&& (array_key_exists('type', $data) && $data['type'] === 'json')
+						&& (array_key_exists('lang', $data) && $data['lang'] === 'cs')
 						&& !array_key_exists('test', $data); // not testable
 				}),
 				\Mockery::any()

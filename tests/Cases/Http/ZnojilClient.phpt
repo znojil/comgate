@@ -33,7 +33,7 @@ final class ZnojilClientTest extends \Tester\TestCase{
 		Assert::same($response, (new ZnojilClient($httpClient))->send(
 			'POST',
 			'https://payments.comgate.cz/v1.0/create',
-			options: [\Znojil\Comgate\Http\Option::FollowRedirects->value => false, CURLOPT_TIMEOUT => 5]
+			options: ['followRedirects' => false, CURLOPT_TIMEOUT => 5]
 		));
 	}
 
