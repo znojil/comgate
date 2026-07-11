@@ -11,5 +11,4 @@ trait PaymentDTOGetter{
 		return new PaymentDTO(10000, \Znojil\Comgate\Enum\Currency::Czk, 'Test', 'ref-1', 'John Doe', email: 'mail@example.com');
 	}
 
-
 }
