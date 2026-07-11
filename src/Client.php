@@ -67,8 +67,10 @@ final class Client{
 
 		if(
 			!is_array($data)
-			|| ($data['merchant'] ?? null) !== $this->config->merchant
-			|| ($data['secret'] ?? null) !== $this->config->secret
+			|| !is_string($merchant = $data['merchant'] ?? null)
+			|| !is_string($secret = $data['secret'] ?? null)
+			|| !hash_equals($this->config->merchant, $merchant)
+			|| !hash_equals($this->config->secret, $secret)
 		){
 			throw new Exception\InvalidArgumentException('Invalid authentication credentials.');
 		}
