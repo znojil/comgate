@@ -23,7 +23,7 @@ final class CreateRedirectRequest extends BaseRequest{
 	}
 
 	public function getHttpClientOptions(): array{
-		return [CURLOPT_FOLLOWLOCATION => false];
+		return [\Znojil\Comgate\Http\Option::FollowRedirects->value => false];
 	}
 
 	public function isSuccessfulResponse(int $statusCode): bool{

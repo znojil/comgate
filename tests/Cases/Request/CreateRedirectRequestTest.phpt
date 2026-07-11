@@ -20,7 +20,7 @@ final class CreateRedirectRequestTest extends \Tester\TestCase{
 		$request = new CreateRedirectRequest($this->getPaymentDTO());
 
 		Assert::same('create', $request->getUrn());
-		Assert::same([CURLOPT_FOLLOWLOCATION => false], $request->getHttpClientOptions());
+		Assert::same(['followRedirects' => false], $request->getHttpClientOptions());
 		Assert::true($request->isSuccessfulResponse(200));
 		Assert::true($request->isSuccessfulResponse(302));
 		Assert::false($request->isSuccessfulResponse(400));

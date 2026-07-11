@@ -93,6 +93,8 @@ class MyCustomHttpClient implements ComgateHttpClient{
 $client = new Client($config, new MyCustomHttpClient);
 ```
 
+Your implementation must honor the `Znojil\Comgate\Http\Option::*` keys passed in `$options` (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically). Integer keys are raw `CURLOPT_*` constants and may be ignored by non-cURL clients.
+
 ### 5. Handling Push Notifications
 
 Comgate sends a push notification (HTTP POST) to your server when a payment status changes. Use `Client::accept()` to authenticate and process it:

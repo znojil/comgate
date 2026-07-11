@@ -25,8 +25,9 @@ interface Request{
 	function getData(): array;
 
 	/**
-	 * cURL options for this request.
-	 * @return array<int, mixed>
+	 * Options for the HTTP client for this request.
+	 * String keys are Option::* enum values, int keys are raw CURLOPT_* constants.
+	 * @return array<int|string, mixed>
 	 */
 	function getHttpClientOptions(): array;
 
