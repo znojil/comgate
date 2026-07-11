@@ -51,7 +51,7 @@ final class PaymentDTOTest extends \Tester\TestCase{
 		Assert::exception(
 			fn() => new PaymentDTO(10000, Enum\Currency::Czk, 'This label is way too long', 'ref-1', 'John Doe', email: 'mail@example.com'),
 			InvalidArgumentException::class,
-			"The product label is too long: maximum is 16 characters, current length is '26'"
+			"The product label must be 1-16 characters long, current length is '26'"
 		);
 	}
 

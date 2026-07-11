@@ -6,8 +6,9 @@ namespace Znojil\Comgate\Internal;
 final class Validate{
 
 	public static function productLabel(string $label): void{
-		if(($l = mb_strlen($label, 'UTF-8')) > 16){
-			throw new \Znojil\Comgate\Exception\InvalidArgumentException("The product label is too long: maximum is 16 characters, current length is '$l'");
+		$l = mb_strlen($label, 'UTF-8');
+		if($l < 1 || $l > 16){
+			throw new \Znojil\Comgate\Exception\InvalidArgumentException("The product label must be 1-16 characters long, current length is '$l'");
 		}
 	}
 

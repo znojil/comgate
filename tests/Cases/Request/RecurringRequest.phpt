@@ -35,6 +35,13 @@ final class RecurringRequestTest extends \Tester\TestCase{
 			'refId' => '2010102600',
 			'initRecurringId' => 'AB12-CD34-EF56'
 		], (new RecurringRequest(1099, 'EUR', 'Test product', '2010102600', 'AB12-CD34-EF56'))->getData());
+
+		// throws on label too long
+		Assert::exception(
+			fn() => new RecurringRequest(1099, 'EUR', 'This label is way too long', '2010102600', 'AB12-CD34-EF56'),
+			\Znojil\Comgate\Exception\InvalidArgumentException::class,
+			"The product label must be 1-16 characters long, current length is '26'"
+		);
 	}
 
 	public function testCreateResponse(): void{
