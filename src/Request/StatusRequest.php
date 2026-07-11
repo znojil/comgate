@@ -47,7 +47,7 @@ final class StatusRequest extends BaseRequest{
 			Enum\PaymentStatus::from($data['status']),
 			$data['payerName'] ?? null,
 			$data['payerAcc'] ?? null,
-			isset($data['fee']) ? (int) $data['fee'] : null,
+			(isset($data['fee']) && $data['fee'] !== 'unknown') ? (int) $data['fee'] : null,
 			$data['vs'] ?? null,
 			$data['cardValid'] ?? null,
 			$data['cardNumber'] ?? null,

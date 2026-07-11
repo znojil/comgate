@@ -44,7 +44,7 @@ final class StatusRequestTest extends \Tester\TestCase{
 			'status' => Enum\PaymentStatus::Cancelled,
 			'payerName' => 'John Doe',
 			'payerAcc' => '',
-			'fee' => 0,
+			'fee' => null,
 			'vs' => '2010102600',
 			'cardValid' => null,
 			'cardNumber' => null,
@@ -54,6 +54,14 @@ final class StatusRequestTest extends \Tester\TestCase{
 			'merchant' => '123456',
 			'secret' => 'gx4q8OV3TJt6noJnfhjqJKyX3Z6Ych0y'
 		], get_object_vars($result));
+	}
+
+	public function testCreateResponseWithNumericFee(): void{
+		$response = new \Znojil\Http\Message\Response(200, body: 'code=0&message=OK&merchant=123456&test=false&price=10000&curr=CZK&label=Label&refId=ref&email=mail%40example.com&transId=AB12-CD34-EF56&secret=gx4q8OV3TJt6noJnfhjqJKyX3Z6Ych0y&status=PAID&fee=250');
+		$request = new StatusRequest('AB12-CD34-EF56');
+		$result = $request->createResponse($response);
+
+		Assert::same(250, $result->fee);
 	}
 
 }
