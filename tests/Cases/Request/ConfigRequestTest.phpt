@@ -44,6 +44,17 @@ final class ConfigRequestTest extends \Tester\TestCase{
 		], get_object_vars($result));
 	}
 
+	public function testCreateResponseActive(): void{
+		$request = new ConfigRequest;
+
+		// query-string response contains booleans as 'true'/'false' strings
+		foreach(['true' => true, 'false' => false] as $value => $expected){
+			$response = new \Znojil\Http\Message\Response(200, body: 'code=0&message=OK&merchant=123123&secret=secret&gateway_logo=&gateway_background=&gateway_color_page=&gateway_color_header=&gateway_signature=&url_paid=&url_cancelled=&url_pending=&url_push=&ip_addresses=&active=' . $value);
+
+			Assert::same($expected, $request->createResponse($response)->active);
+		}
+	}
+
 }
 
 (new ConfigRequestTest)->run();

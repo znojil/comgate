@@ -58,7 +58,7 @@ final class ConfigRequest extends BaseRequest{
 			$data['url_pending'] !== '' ? $data['url_pending'] : null,
 			$data['url_push'] !== '' ? $data['url_push'] : null,
 			$data['ip_addresses'] !== '' ? $data['ip_addresses'] : null,
-			$data['active'] !== '' ? (bool) $data['active'] : null
+			$data['active'] !== '' ? ($data['active'] === 'true') : null
 		);
 	}
 
