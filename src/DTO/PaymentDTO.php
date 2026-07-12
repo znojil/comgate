@@ -17,6 +17,8 @@ final readonly class PaymentDTO{
 
 	public ?string $delivery;
 
+	public ?string $homeDeliveryCountry;
+
 	public ?string $category;
 
 	public ?string $lang;
@@ -43,7 +45,7 @@ final readonly class PaymentDTO{
 		public ?string $homeDeliveryCity = null,
 		public ?string $homeDeliveryStreet = null,
 		public ?string $homeDeliveryPostalCode = null,
-		public ?string $homeDeliveryCountry = null,
+		string|Enum\Country|null $homeDeliveryCountry = null,
 		string|Enum\ProductCategory|null $category = null,
 		public ?string $name = null,
 		string|Enum\Lang|null $lang = null,
@@ -68,6 +70,7 @@ final readonly class PaymentDTO{
 		$this->country = Internal\Enum::toStringValue($country);
 		$this->billingAddrCountry = Internal\Enum::toStringValue($billingAddrCountry);
 		$this->delivery = Internal\Enum::toStringValue($delivery);
+		$this->homeDeliveryCountry = Internal\Enum::toStringValue($homeDeliveryCountry);
 		$this->category = Internal\Enum::toStringValue($category);
 		$this->lang = Internal\Enum::toStringValue($lang);
 	}

@@ -37,13 +37,20 @@ final class PaymentDTOTest extends \Tester\TestCase{
 		$dto = new PaymentDTO(
 			500, Enum\Currency::Czk, 'Test', 'ref-1', 'John Doe',
 			country: Enum\Country::Czechia,
+			billingAddrCountry: Enum\Country::Slovakia,
 			email: 'mail@example.com',
 			delivery: Enum\Delivery::ElectronicDelivery,
+			homeDeliveryCountry: Enum\Country::UnitedKingdom,
+			category: Enum\ProductCategory::PhysicalGoodsOnly,
 			lang: Enum\Lang::Czech
 		);
 
+		Assert::same('CZK', $dto->curr);
 		Assert::same('CZ', $dto->country);
+		Assert::same('SK', $dto->billingAddrCountry);
 		Assert::same('ELECTRONIC_DELIVERY', $dto->delivery);
+		Assert::same('GB', $dto->homeDeliveryCountry);
+		Assert::same('PHYSICAL_GOODS_ONLY', $dto->category);
 		Assert::same('cs', $dto->lang);
 	}
 
