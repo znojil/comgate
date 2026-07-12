@@ -123,6 +123,7 @@ $status = $client->accept(new PaymentStatusServerRequest, $psrServerRequest);
 The client throws exceptions to help you identify the issue:
 
 - `Znojil\Comgate\Exception\ApiException`: For API-level errors returned by Comgate (e.g. invalid parameters). Contains `code` and `message` from the API response.
+- `Znojil\Comgate\Exception\JsonResponseException`: When an API response body is not valid JSON (subtype of `ResponseException`).
 - `Znojil\Comgate\Exception\ClientException`: For HTTP client-side errors (4xx).
 - `Znojil\Comgate\Exception\ServerException`: For HTTP server-side errors (5xx).
 - `Znojil\Comgate\Exception\ResponseException`: For other unsuccessful HTTP responses.
