@@ -67,7 +67,7 @@ final class BaseRequestTest extends \Tester\TestCase{
 
 		Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"Invalid JSON"}'))->getBody());
-		}, \JsonException::class, 'Syntax error', \JSON_ERROR_SYNTAX);
+		}, \Znojil\Comgate\Exception\JsonResponseException::class, 'Syntax error', \JSON_ERROR_SYNTAX);
 	}
 
 	public function testParseQueryStringResponseBody(): void{

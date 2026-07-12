@@ -4,7 +4,7 @@ declare(strict_types=1);
 namespace Znojil\Comgate\Request;
 
 use Psr\Http\Message\StreamInterface;
-use Znojil\Comgate\Exception\ApiException;
+use Znojil\Comgate\Exception;
 use Znojil\Comgate\Http\Request;
 
 /**
@@ -52,8 +52,12 @@ abstract class BaseRequest implements Request{
 	 * @return array<int|string, mixed>
 	 */
 	protected function parseJsonResponseBody(StreamInterface $stream): array{
-		/** @var array<int|string, mixed> */
-		$data = json_decode((string) $stream, true, flags: JSON_THROW_ON_ERROR);
+		try{
+			/** @var array<int|string, mixed> */
+			$data = json_decode((string) $stream, true, flags: JSON_THROW_ON_ERROR);
+		}catch(\JsonException $e){
+			throw new Exception\JsonResponseException($e->getMessage(), $e->getCode(), $e);
+		}
 
 		$this->throwOnApiError($data);
 
@@ -78,7 +82,7 @@ abstract class BaseRequest implements Request{
 	private function throwOnApiError(array $data): void{
 		// {"code": 1400, "message": "..."} or code=1400&message=...
 		if(isset($data['code']) && is_scalar($data['code']) && (int) $data['code'] !== 0){
-			throw new ApiException(
+			throw new Exception\ApiException(
 				(isset($data['message']) && is_string($data['message']))
 					? $data['message']
 					: 'Unknown error.',
@@ -88,7 +92,7 @@ abstract class BaseRequest implements Request{
 
 		// {"error": {"code": 1400, "message": "..."}}
 		if(isset($data['error']) && is_array($data['error'])){
-			throw new ApiException(
+			throw new Exception\ApiException(
 				(isset($data['error']['message']) && is_string($data['error']['message']))
 					? $data['error']['message']
 					: 'Unknown error.',
