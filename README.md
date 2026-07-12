@@ -93,7 +93,7 @@ class MyCustomHttpClient implements ComgateHttpClient{
 $client = new Client($config, new MyCustomHttpClient);
 ```
 
-Your implementation must honor the `Znojil\Comgate\Http\Option::*` keys passed in `$options` (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically). Integer keys are raw `CURLOPT_*` constants and may be ignored by non-cURL clients.
+Your implementation must honor the `Znojil\Comgate\Http\Option::*` keys passed in `$options` (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically) and must reject unknown string keys with an exception. Integer keys are raw `CURLOPT_*` constants — non-cURL implementations must reject them with an exception rather than silently ignore them, so that a consumer never ends up with options that silently don't apply.
 
 ### 5. Handling Push Notifications
 
