@@ -146,6 +146,8 @@ try{
 }
 ```
 
+> All exceptions thrown by the library implement the `Znojil\Comgate\Exception\Exception` marker interface, so a single catch can cover them all.
+
 ## 📄 License
 
 This library is open-source software licensed under the [MIT license](https://choosealicense.com/licenses/mit/).
