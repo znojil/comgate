@@ -41,7 +41,13 @@ final class CreateRedirectRequest extends BaseRequest{
 	 * @return string redirect URL to payment gateway
 	 */
 	public function createResponse(\Psr\Http\Message\ResponseInterface $response): string{
-		return $response->getHeaderLine('Location');
+		if(($location = $response->getHeaderLine('Location')) !== ''){
+			return $location;
+		}
+
+		$this->parseQueryStringResponseBody($response->getBody()); // throws ApiException with error message from response body
+
+		throw new \Znojil\Comgate\Exception\UnexpectedResponseException('Missing Location header in response.', 0, (string) $response->getBody());
 	}
 
 }

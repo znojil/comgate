@@ -44,6 +44,30 @@ final class CreateRedirectRequestTest extends \Tester\TestCase{
 		Assert::same('https://payments.comgate.cz/pay/AB12-EF34-GH56', $result);
 	}
 
+	public function testCreateResponseThrowsApiExceptionOnError(): void{
+		$request = new CreateRedirectRequest($this->getPaymentDTO());
+
+		Assert::exception(
+			fn() => $request->createResponse(new Response(200, body: 'code=1400&message=Invalid+parameter+value+%5Bprice%5D+%3D+%5B0%5D%21')),
+			\Znojil\Comgate\Exception\ApiException::class,
+			'Invalid parameter value [price] = [0]!',
+			1400
+		);
+	}
+
+	public function testCreateResponseThrowsWithoutLocation(): void{
+		$request = new CreateRedirectRequest($this->getPaymentDTO());
+
+		/** @var \Znojil\Comgate\Exception\UnexpectedResponseException */
+		$e = Assert::exception(
+			fn() => $request->createResponse(new Response(200, body: '<html>Error</html>')),
+			\Znojil\Comgate\Exception\UnexpectedResponseException::class,
+			'Missing Location header in response.',
+			0
+		);
+		Assert::same('<html>Error</html>', $e->responseBody);
+	}
+
 }
 
 (new CreateRedirectRequestTest)->run();
