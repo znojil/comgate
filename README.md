@@ -76,7 +76,7 @@ $status->curr; // Currency enum
 
 ### 4. Using a Custom HTTP Client
 
-You can inject your own HTTP client implementation by passing it as the second argument to the `Client` constructor. Your client must implement the `Znojil\Comgate\Http\Client` interface.
+By default the library uses [znojil/http](https://github.com/znojil/http). You can inject your own implementation as the second argument to the `Client` constructor. It must implement the `Znojil\Comgate\Http\Client` interface.
 
 ```php
 use Znojil\Comgate\Client;
@@ -93,7 +93,7 @@ class MyCustomHttpClient implements ComgateHttpClient{
 $client = new Client($config, new MyCustomHttpClient);
 ```
 
-Your implementation must return the response for any status code — the library turns error statuses (4xx, 5xx) into its own exceptions, so do not throw on them. `$data` is JSON-encoded when the `Content-Type` header is JSON and form-encoded otherwise (an empty array then means no content); `null` means no content. String keys in `$options` are transport-agnostic options defined by this library — your implementation must honor them and reject any other string key with an exception. This library defines them in the `Znojil\Comgate\Http\Option` enum (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically). Integer keys are raw `CURLOPT_*` constants — non-cURL implementations must reject them with an exception rather than silently ignore them, so that a consumer never ends up with options that silently don't apply.
+Your implementation must return the response for any status code - the library turns error statuses (4xx, 5xx) into its own exceptions, so do not throw on them. `$data` is JSON-encoded when the `Content-Type` header is JSON and form-encoded otherwise (an empty array then means no content); `null` means no content. String keys in `$options` are transport-agnostic options defined by this library - your implementation must honor them and reject any other string key with an exception. This library defines them in the `Znojil\Comgate\Http\Option` enum (e.g. `Option::FollowRedirects` - some requests rely on redirects not being followed automatically). Integer keys are raw `CURLOPT_*` constants - non-cURL implementations must reject them with an exception rather than silently ignore them, so that a consumer never ends up with options that silently don't apply.
 
 ### 5. Handling Push Notifications
 
@@ -112,7 +112,7 @@ $status->curr; // Currency enum
 
 `accept()` automatically validates the `merchant` and `secret` from the request body against your `Config`. If they do not match, an `InvalidArgumentException` is thrown.
 
-You can also inject a PSR-7 `ServerRequestInterface` manually — useful in frameworks that provide it:
+You can also inject a PSR-7 `ServerRequestInterface` manually - useful in frameworks that provide it:
 
 ```php
 $status = $client->accept(new PaymentStatusServerRequest, $psrServerRequest);
