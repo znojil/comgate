@@ -23,14 +23,14 @@ final class CsvSingleTransferRequestTest extends \Tester\TestCase{
 	}
 
 	public function testCreateResponse(): void{
-		$response = new \Znojil\Http\Message\Response(200, body: '{"nazev": "vypis-YYYY-MM-DD.csv", "csv": "base64 encoded csv"}');
+		$response = new \Znojil\Http\Message\Response(200, body: '{"nazev": "vypis-YYYY-MM-DD.csv", "csv": "Q1NWIGZpbGUgY29udGVudA=="}');
 		$request = new CsvSingleTransferRequest(666);
 		$result = $request->createResponse($response);
 
 		Assert::type(\Znojil\Comgate\DTO\CsvFileDTO::class, $result);
 		Assert::same('vypis-YYYY-MM-DD.csv', $result->name);
-		Assert::same('base64 encoded csv', $result->content);
-		Assert::same(base64_decode('base64 encoded csv'), $result->getDecodedContent());
+		Assert::same('Q1NWIGZpbGUgY29udGVudA==', $result->content);
+		Assert::same('CSV file content', $result->getDecodedContent());
 	}
 
 }

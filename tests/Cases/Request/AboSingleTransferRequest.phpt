@@ -37,14 +37,14 @@ final class AboSingleTransferRequestTest extends \Tester\TestCase{
 	}
 
 	public function testCreateResponse(): void{
-		$response = new \Znojil\Http\Message\Response(200, body: '{"nazev": "vypis-YYYY-MM-DD.gpc", "abo": "base64_encoded_abo_file"}');
+		$response = new \Znojil\Http\Message\Response(200, body: '{"nazev": "vypis-YYYY-MM-DD.gpc", "abo": "QUJPIGZpbGUgY29udGVudA=="}');
 		$request = new AboSingleTransferRequest(666);
 		$result = $request->createResponse($response);
 
 		Assert::type(\Znojil\Comgate\DTO\AboFileDTO::class, $result);
 		Assert::same('vypis-YYYY-MM-DD.gpc', $result->name);
-		Assert::same('base64_encoded_abo_file', $result->content);
-		Assert::same(base64_decode('base64_encoded_abo_file'), $result->getDecodedContent());
+		Assert::same('QUJPIGZpbGUgY29udGVudA==', $result->content);
+		Assert::same('ABO file content', $result->getDecodedContent());
 	}
 
 }
