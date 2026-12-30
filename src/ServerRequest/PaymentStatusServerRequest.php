@@ -13,14 +13,13 @@ use Znojil\Comgate\Request\StatusRequest;
 final class PaymentStatusServerRequest implements ServerRequest{
 
 	public function toRequest(\Psr\Http\Message\ServerRequestInterface $serverRequest): StatusRequest{
-		/** @var array<string, string> */
 		$data = $serverRequest->getParsedBody();
 
-		if(!isset($data['transId'])){
-			throw new \Znojil\Comgate\Exception\InvalidArgumentException('Missing transaction ID.');
+		if(!is_array($data) || !is_string($transId = $data['transId'] ?? null) || $transId === ''){
+			throw new \Znojil\Comgate\Exception\InvalidArgumentException('Missing or invalid transaction ID.');
 		}
 
-		return new StatusRequest($data['transId']);
+		return new StatusRequest($transId);
 	}
 
 }
