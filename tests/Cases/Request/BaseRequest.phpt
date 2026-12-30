@@ -53,21 +53,27 @@ final class BaseRequestTest extends \Tester\TestCase{
 		Assert::same(['error' => null], $request->parseJsonResponseBody((new Response(body: '{"error":null}'))->getBody()));
 
 		// flat format
-		Assert::exception(function() use ($request): void{
+		/** @var ApiException */
+		$e = Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"code":1400,"message":"Error message."}'))->getBody());
 		}, ApiException::class, 'Error message.', 1400);
+		Assert::same('{"code":1400,"message":"Error message."}', $e->responseBody);
 		// nested format
-		Assert::exception(function() use ($request): void{
+		/** @var ApiException */
+		$e = Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"error":{"code":1400,"message":"Error message."}}'))->getBody());
 		}, ApiException::class, 'Error message.', 1400);
+		Assert::same('{"error":{"code":1400,"message":"Error message."}}', $e->responseBody);
 		// default message and code
 		Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"error":[]}'))->getBody());
 		}, ApiException::class, 'Unknown error.', 0);
 
-		Assert::exception(function() use ($request): void{
+		/** @var \Znojil\Comgate\Exception\JsonResponseException */
+		$e = Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"Invalid JSON"}'))->getBody());
 		}, \Znojil\Comgate\Exception\JsonResponseException::class, 'Syntax error', \JSON_ERROR_SYNTAX);
+		Assert::same('{"Invalid JSON"}', $e->responseBody);
 	}
 
 	public function testParseQueryStringResponseBody(): void{
@@ -80,9 +86,11 @@ final class BaseRequestTest extends \Tester\TestCase{
 		Assert::same(['code' => '0', 'message' => 'OK'], $request->parseQueryStringResponseBody((new Response(body: 'code=0&message=OK'))->getBody()));
 
 		// errors
-		Assert::exception(function() use ($request): void{
+		/** @var ApiException */
+		$e = Assert::exception(function() use ($request): void{
 			$request->parseQueryStringResponseBody((new Response(body: 'code=1400&message=Error message.'))->getBody());
 		}, ApiException::class, 'Error message.', 1400);
+		Assert::same('code=1400&message=Error message.', $e->responseBody);
 		// default message
 		Assert::exception(function() use ($request): void{
 			$request->parseQueryStringResponseBody((new Response(body: 'code=1400'))->getBody());

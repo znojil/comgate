@@ -52,14 +52,16 @@ abstract class BaseRequest implements Request{
 	 * @return array<int|string, mixed>
 	 */
 	protected function parseJsonResponseBody(StreamInterface $stream): array{
+		$body = (string) $stream;
+
 		try{
 			/** @var array<int|string, mixed> */
-			$data = json_decode((string) $stream, true, flags: JSON_THROW_ON_ERROR);
+			$data = json_decode($body, true, flags: JSON_THROW_ON_ERROR);
 		}catch(\JsonException $e){
-			throw new Exception\JsonResponseException($e->getMessage(), $e->getCode(), $e);
+			throw new Exception\JsonResponseException($e->getMessage(), $e->getCode(), $body, $e);
 		}
 
-		$this->throwOnApiError($data);
+		$this->throwOnApiError($data, $body);
 
 		return $data;
 	}
@@ -68,10 +70,11 @@ abstract class BaseRequest implements Request{
 	 * @return array<string, string>
 	 */
 	protected function parseQueryStringResponseBody(StreamInterface $stream): array{
-		parse_str((string) $stream, $data);
+		$body = (string) $stream;
+		parse_str($body, $data);
 		/** @var array<string, string> $data */
 
-		$this->throwOnApiError($data);
+		$this->throwOnApiError($data, $body);
 
 		return $data;
 	}
@@ -79,14 +82,15 @@ abstract class BaseRequest implements Request{
 	/**
 	 * @param array<int|string, mixed> $data
 	 */
-	private function throwOnApiError(array $data): void{
+	private function throwOnApiError(array $data, string $responseBody): void{
 		// {"code": 1400, "message": "..."} or code=1400&message=...
 		if(isset($data['code']) && is_scalar($data['code']) && (int) $data['code'] !== 0){
 			throw new Exception\ApiException(
 				(isset($data['message']) && is_string($data['message']))
 					? $data['message']
 					: 'Unknown error.',
-				(int) $data['code']
+				(int) $data['code'],
+				$responseBody
 			);
 		}
 
@@ -98,7 +102,8 @@ abstract class BaseRequest implements Request{
 					: 'Unknown error.',
 				(isset($data['error']['code']) && is_scalar($data['error']['code']))
 					? (int) $data['error']['code']
-					: 0
+					: 0,
+				$responseBody
 			);
 		}
 	}

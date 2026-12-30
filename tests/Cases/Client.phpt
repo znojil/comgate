@@ -87,6 +87,36 @@ final class ClientTest extends \Tester\TestCase{
 		);
 	}
 
+	public function testSendThrows(): void{
+		// response code mapping
+		foreach([
+			[199, Comgate\Exception\ResponseException::class],
+			[302, Comgate\Exception\ResponseException::class],
+			[400, Comgate\Exception\ClientException::class],
+			[499, Comgate\Exception\ClientException::class],
+			[500, Comgate\Exception\ServerException::class],
+			[503, Comgate\Exception\ServerException::class]
+		] as [$statusCode, $exception]){
+			Assert::exception(
+				fn() => $this->getClient(new Response($statusCode))
+					->send(new Comgate\Request\StatusRequest('AB12-CD34-EF56')),
+				$exception,
+				code: $statusCode
+			);
+		}
+
+		// the raw body is kept
+		/** @var Comgate\Exception\ServerException */
+		$e = Assert::exception(
+			fn() => $this->getClient(new Response(502, body: '<html>Bad Gateway</html>'))
+				->send(new Comgate\Request\StatusRequest('AB12-CD34-EF56')),
+			Comgate\Exception\ServerException::class,
+			"Request failed. Result:\n<html>Bad Gateway</html>",
+			502
+		);
+		Assert::same('<html>Bad Gateway</html>', $e->responseBody);
+	}
+
 	public function testAccept(): void{
 		$httpClient = \Mockery::mock(Comgate\Http\Client::class);
 		$httpClient->shouldReceive('send')
@@ -125,6 +155,15 @@ final class ClientTest extends \Tester\TestCase{
 			Comgate\Exception\InvalidArgumentException::class,
 			'Invalid authentication credentials.'
 		);
+	}
+
+	private function getClient(Response $response): Comgate\Client{
+		$httpClient = \Mockery::mock(Comgate\Http\Client::class);
+		$httpClient->shouldReceive('send')
+			->once()
+			->andReturn($response);
+
+		return new Comgate\Client(new Comgate\Config('0123', 'my-secret', false), $httpClient);
 	}
 
 }
