@@ -25,6 +25,7 @@ final readonly class PaymentDTO{
 
 	/**
 	 * @param int $price in cents 10.99 => 1099
+	 * @throws InvalidArgumentException if the label is not 1-16 characters long or neither email nor phone is given
 	 */
 	public function __construct(
 		public int $price,

@@ -18,10 +18,11 @@ final class Client{
 	 * @template TResponse
 	 * @param Http\Request<TResponse> $request
 	 * @return TResponse
-	 * @throws Exception\ApiException
-	 * @throws Exception\ServerException
-	 * @throws Exception\ClientException
-	 * @throws Exception\ResponseException if request not successful
+	 * @throws Exception\ApiException if the API reported an error in a successful response
+	 * @throws Exception\ClientException on 4xx
+	 * @throws Exception\ServerException on 5xx
+	 * @throws Exception\ResponseException on any other unsuccessful response
+	 * @throws Exception\JsonResponseException if a successful response body is not valid JSON or not a JSON object or array
 	 * @throws Exception\UnexpectedResponseException if a successful response body does not match the expected shape
 	 */
 	public function send(Http\Request $request): mixed{
@@ -62,11 +63,12 @@ final class Client{
 	 * @template TResponse
 	 * @param Http\ServerRequest<Http\Request<TResponse>> $request
 	 * @return TResponse
-	 * @throws Exception\InvalidArgumentException if credentials are invalid or required data is missing
-	 * @throws Exception\ApiException
-	 * @throws Exception\ServerException
-	 * @throws Exception\ClientException
-	 * @throws Exception\ResponseException if request not successful
+	 * @throws Exception\InvalidArgumentException if credentials are invalid or required data is missing or invalid
+	 * @throws Exception\ApiException if the API reported an error in a successful response
+	 * @throws Exception\ClientException on 4xx
+	 * @throws Exception\ServerException on 5xx
+	 * @throws Exception\ResponseException on any other unsuccessful response
+	 * @throws Exception\JsonResponseException if a successful response body is not valid JSON or not a JSON object or array
 	 * @throws Exception\UnexpectedResponseException if a successful response body does not match the expected shape
 	 */
 	public function accept(Http\ServerRequest $request, ?\Psr\Http\Message\ServerRequestInterface $serverRequest = null): mixed{

@@ -50,6 +50,8 @@ abstract class BaseRequest implements Request{
 
 	/**
 	 * @return array<int|string, mixed>
+	 * @throws Exception\JsonResponseException if malformed JSON or unexpected response body shape
+	 * @throws Exception\ApiException
 	 */
 	protected function parseJsonResponseBody(StreamInterface $stream): array{
 		$body = (string) $stream;
@@ -71,6 +73,7 @@ abstract class BaseRequest implements Request{
 
 	/**
 	 * @return array<string, string>
+	 * @throws Exception\ApiException
 	 */
 	protected function parseQueryStringResponseBody(StreamInterface $stream): array{
 		$body = (string) $stream;

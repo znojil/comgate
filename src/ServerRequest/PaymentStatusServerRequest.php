@@ -12,6 +12,9 @@ use Znojil\Comgate\Request\StatusRequest;
  */
 final class PaymentStatusServerRequest implements ServerRequest{
 
+	/**
+	 * @throws \Znojil\Comgate\Exception\InvalidArgumentException if the transaction ID is missing or invalid
+	 */
 	public function toRequest(\Psr\Http\Message\ServerRequestInterface $serverRequest): StatusRequest{
 		$data = $serverRequest->getParsedBody();
 

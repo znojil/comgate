@@ -15,6 +15,7 @@ final class RecurringRequest extends BaseRequest{
 
 	/**
 	 * @param int $price in cents 10.99 => 1099
+	 * @throws \Znojil\Comgate\Exception\InvalidArgumentException if the label is not 1-16 characters long
 	 */
 	public function __construct(
 		private readonly int $price,
