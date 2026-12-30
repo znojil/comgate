@@ -22,6 +22,7 @@ final class Client{
 	 * @throws Exception\ServerException
 	 * @throws Exception\ClientException
 	 * @throws Exception\ResponseException if request not successful
+	 * @throws Exception\UnexpectedResponseException if a successful response body does not match the expected shape
 	 */
 	public function send(Http\Request $request): mixed{
 		$uri = (new \Znojil\Http\Message\Uri('https://payments.comgate.cz/v1.0/' . ltrim($request->getUrn(), '/')));
@@ -48,7 +49,13 @@ final class Client{
 			};
 		}
 
-		return $request->createResponse($response);
+		try{
+			return $request->createResponse($response);
+		}catch(Exception\Exception $e){
+			throw $e;
+		}catch(\ValueError|\TypeError|\Exception $e){
+			throw new Exception\UnexpectedResponseException('Unexpected response: ' . $e->getMessage(), 0, (string) $response->getBody(), $e);
+		}
 	}
 
 	/**
@@ -60,6 +67,7 @@ final class Client{
 	 * @throws Exception\ServerException
 	 * @throws Exception\ClientException
 	 * @throws Exception\ResponseException if request not successful
+	 * @throws Exception\UnexpectedResponseException if a successful response body does not match the expected shape
 	 */
 	public function accept(Http\ServerRequest $request, ?\Psr\Http\Message\ServerRequestInterface $serverRequest = null): mixed{
 		$serverRequest ??= \Znojil\Http\Message\ServerRequest::fromGlobals();

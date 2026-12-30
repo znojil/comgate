@@ -117,6 +117,43 @@ final class ClientTest extends \Tester\TestCase{
 		Assert::same('<html>Bad Gateway</html>', $e->responseBody);
 	}
 
+	public function testSendThrowsUnexpectedResponseException(): void{
+		// the body does not match the expected shape, the original error is kept as previous
+		foreach([
+			[
+				new Comgate\Request\StatusRequest('AB12-CD34-EF56'),
+				'code=0&message=OK&merchant=0123&test=false&price=10000&curr=XYZ&label=Label&refId=ref&email=mail%40example.com&transId=AB12-CD34-EF56&secret=my-secret&status=PAID', // unknown currency
+				\ValueError::class
+			],
+			[
+				new Comgate\Request\TransferListRequest('2020-10-06'),
+				'[{"transferId":1,"transferDate":"2020-10-06","accountCounterparty":"0/0000","accountOutgoing":"1/0000","variableSymbol":123}]', // mistyped field
+				\TypeError::class
+			],
+			[
+				new Comgate\Request\TransferListRequest('2020-10-06'),
+				'[{"transferId":1,"transferDate":"not a date","accountCounterparty":"0/0000","accountOutgoing":"1/0000","variableSymbol":"0123456789"}]', // invalid date
+				\Exception::class
+			]
+		] as [$request, $body, $previous]){
+			/** @var Comgate\Exception\UnexpectedResponseException */
+			$e = Assert::exception(
+				fn() => $this->getClient(new Response(body: $body))->send($request),
+				Comgate\Exception\UnexpectedResponseException::class
+			);
+			Assert::type($previous, $e->getPrevious());
+			Assert::same($body, $e->responseBody);
+		}
+
+		// exceptions of the library are not wrapped
+		Assert::exception(
+			fn() => $this->getClient(new Response(body: 'non-JSON'))
+				->send(new Comgate\Request\TransferListRequest('2020-10-06')),
+			Comgate\Exception\JsonResponseException::class,
+			'Syntax error'
+		);
+	}
+
 	public function testAccept(): void{
 		$httpClient = \Mockery::mock(Comgate\Http\Client::class);
 		$httpClient->shouldReceive('send')

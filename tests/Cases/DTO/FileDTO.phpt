@@ -25,7 +25,7 @@ final class FileDTOTest extends \Tester\TestCase{
 	public function testInvalidContentThrows(): void{
 		Assert::exception(
 			fn() => (new TestableFileDTO('test.txt', 'base64_encoded_abo_file'))->getDecodedContent(),
-			\Znojil\Comgate\Exception\InvalidArgumentException::class,
+			\Znojil\Comgate\Exception\UnexpectedResponseException::class,
 			'Content is not a valid base64 string.'
 		);
 	}
