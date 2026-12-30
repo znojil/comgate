@@ -7,12 +7,12 @@ final class Http{
 
 	public static function getFilenameFromHeader(string $header): ?string{
 		// RFC 5987 (filename*=UTF-8''...)
-		if(preg_match('~filename\*=\s*UTF-8\'\'([^;\n]*)~i', $header, $m)){
+		if(preg_match('~filename\*=\s*UTF-8\'\'([^;\n]*)~i', $header, $m) === 1){
 			return basename(rawurldecode($m[1]));
 		}
 
 		// classic (filename="...")
-		if(preg_match('~filename=["\']?([^"\';\n]+)["\']?~', $header, $m)){
+		if(preg_match('~filename=["\']?([^"\';\n]+)["\']?~', $header, $m) === 1){
 			return basename($m[1]);
 		}
 
