@@ -93,7 +93,7 @@ class MyCustomHttpClient implements ComgateHttpClient{
 $client = new Client($config, new MyCustomHttpClient);
 ```
 
-`$data` is JSON-encoded when the `Content-Type` header is JSON and form-encoded otherwise (an empty array then means no content); `null` means no content. Your implementation must honor the `Znojil\Comgate\Http\Option::*` keys passed in `$options` (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically) and must reject unknown string keys with an exception. Integer keys are raw `CURLOPT_*` constants — non-cURL implementations must reject them with an exception rather than silently ignore them, so that a consumer never ends up with options that silently don't apply.
+`$data` is JSON-encoded when the `Content-Type` header is JSON and form-encoded otherwise (an empty array then means no content); `null` means no content. String keys in `$options` are transport-agnostic options defined by this library — your implementation must honor them and reject any other string key with an exception. This library defines them in the `Znojil\Comgate\Http\Option` enum (e.g. `Option::FollowRedirects` — some requests rely on redirects not being followed automatically). Integer keys are raw `CURLOPT_*` constants — non-cURL implementations must reject them with an exception rather than silently ignore them, so that a consumer never ends up with options that silently don't apply.
 
 ### 5. Handling Push Notifications
 
