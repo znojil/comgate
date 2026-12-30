@@ -69,11 +69,18 @@ final class BaseRequestTest extends \Tester\TestCase{
 			$request->parseJsonResponseBody((new Response(body: '{"error":[]}'))->getBody());
 		}, ApiException::class, 'Unknown error.', 0);
 
+		// invalid JSON
 		/** @var \Znojil\Comgate\Exception\JsonResponseException */
 		$e = Assert::exception(function() use ($request): void{
 			$request->parseJsonResponseBody((new Response(body: '{"Invalid JSON"}'))->getBody());
 		}, \Znojil\Comgate\Exception\JsonResponseException::class, 'Syntax error', \JSON_ERROR_SYNTAX);
 		Assert::same('{"Invalid JSON"}', $e->responseBody);
+		// valid JSON, but not an object or array
+		/** @var \Znojil\Comgate\Exception\JsonResponseException */
+		$e = Assert::exception(function() use ($request): void{
+			$request->parseJsonResponseBody((new Response(body: '"maintenance"'))->getBody());
+		}, \Znojil\Comgate\Exception\JsonResponseException::class, 'Expected JSON object or array in response body.', 0);
+		Assert::same('"maintenance"', $e->responseBody);
 	}
 
 	public function testParseQueryStringResponseBody(): void{

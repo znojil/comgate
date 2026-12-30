@@ -55,10 +55,13 @@ abstract class BaseRequest implements Request{
 		$body = (string) $stream;
 
 		try{
-			/** @var array<int|string, mixed> */
 			$data = json_decode($body, true, flags: JSON_THROW_ON_ERROR);
 		}catch(\JsonException $e){
 			throw new Exception\JsonResponseException($e->getMessage(), $e->getCode(), $body, $e);
+		}
+
+		if(!is_array($data)){
+			throw new Exception\JsonResponseException('Expected JSON object or array in response body.', 0, $body);
 		}
 
 		$this->throwOnApiError($data, $body);
