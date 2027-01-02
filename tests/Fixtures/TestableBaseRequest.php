@@ -4,10 +4,11 @@ declare(strict_types=1);
 namespace Znojil\Comgate\Tests\Fixtures;
 
 use Psr\Http\Message;
+use Znojil\Comgate\Exception\InvalidArgumentException;
 use Znojil\Comgate\Request\BaseRequest;
 
 /**
- * @extends BaseRequest<null>
+ * @extends BaseRequest<never>
  */
 final class TestableBaseRequest extends BaseRequest{
 
@@ -27,8 +28,8 @@ final class TestableBaseRequest extends BaseRequest{
 		]);
 	}
 
-	public function createResponse(Message\ResponseInterface $response): null{
-		return null;
+	public function createResponse(Message\ResponseInterface $response): never{
+		throw new InvalidArgumentException('Invalid argument.');
 	}
 
 	public function parseJsonResponseBody(Message\StreamInterface $stream): array{

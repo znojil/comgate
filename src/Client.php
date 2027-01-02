@@ -52,7 +52,7 @@ final class Client{
 
 		try{
 			return $request->createResponse($response);
-		}catch(Exception\Exception $e){
+		}catch(Exception\ResponseException $e){
 			throw $e;
 		}catch(\ValueError|\TypeError|\Exception $e){
 			throw new Exception\UnexpectedResponseException('Unexpected response: ' . $e->getMessage(), 0, (string) $response->getBody(), $e);

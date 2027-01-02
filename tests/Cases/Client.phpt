@@ -134,6 +134,11 @@ final class ClientTest extends \Tester\TestCase{
 				new Comgate\Request\TransferListRequest('2020-10-06'),
 				'[{"transferId":1,"transferDate":"not a date","accountCounterparty":"0/0000","accountOutgoing":"1/0000","variableSymbol":"0123456789"}]', // invalid date
 				\Exception::class
+			],
+			[
+				new Comgate\Tests\Fixtures\TestableBaseRequest,
+				'code=0&message=OK',
+				Comgate\Exception\InvalidArgumentException::class // exception of the library that does not carry the response
 			]
 		] as [$request, $body, $previous]){
 			/** @var Comgate\Exception\UnexpectedResponseException */
@@ -145,7 +150,7 @@ final class ClientTest extends \Tester\TestCase{
 			Assert::same($body, $e->responseBody);
 		}
 
-		// exceptions of the library are not wrapped
+		// exceptions that already carry the response are not wrapped
 		Assert::exception(
 			fn() => $this->getClient(new Response(body: 'non-JSON'))
 				->send(new Comgate\Request\TransferListRequest('2020-10-06')),
