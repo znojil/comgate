@@ -127,7 +127,7 @@ The client throws exceptions to help you identify the issue:
 - `Znojil\Comgate\Exception\ServerException`: For HTTP server-side errors (5xx).
 - `Znojil\Comgate\Exception\ResponseException`: For other unsuccessful HTTP responses. It is the base class of all exceptions that carry an API response, so they all provide the raw `responseBody`.
 - `Znojil\Comgate\Exception\JsonResponseException`: When a response body is not valid JSON or not a JSON object or array (subtype of `UnexpectedResponseException`).
-- `Znojil\Comgate\Exception\UnexpectedResponseException`: When a successful response body does not match the expected shape (e.g. an unknown enum value, a missing or mistyped field). The original error is available as `getPrevious()`.
+- `Znojil\Comgate\Exception\UnexpectedResponseException`: When a successful response body does not match the expected shape (e.g. an unknown enum value, a missing or mistyped field). The original error, if any, is available as `getPrevious()`.
 - `Znojil\Comgate\Exception\InvalidArgumentException`: For invalid input (e.g. invalid credentials, missing required data).
 
 ```php
