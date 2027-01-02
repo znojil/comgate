@@ -17,10 +17,10 @@ final class AppleDomainAssociationRequestTest extends \Tester\TestCase{
 		$request = new AppleDomainAssociationRequest(\Znojil\Comgate\Enum\Currency::Czk);
 		Assert::false($request->isTestable());
 		Assert::same('appleDomainAssociation', $request->getUrn());
-		Assert::same(['curr' => 'CZK'], $request->getData());
+		Assert::same(['currency' => 'CZK'], $request->getData());
 
 		// string properties
-		Assert::same(['curr' => 'EUR'], (new AppleDomainAssociationRequest('EUR'))->getData());
+		Assert::same(['currency' => 'EUR'], (new AppleDomainAssociationRequest('EUR'))->getData());
 
 		// default properties
 		Assert::same([], (new AppleDomainAssociationRequest)->getData());

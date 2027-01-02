@@ -9,12 +9,12 @@ namespace Znojil\Comgate\Request;
  */
 final class AppleDomainAssociationRequest extends BaseRequest{
 
-	private readonly ?string $curr;
+	private readonly ?string $currency;
 
 	public function __construct(
-		string|\Znojil\Comgate\Enum\Currency|null $curr = null
+		string|\Znojil\Comgate\Enum\Currency|null $currency = null
 	){
-		$this->curr = \Znojil\Comgate\Internal\Enum::toStringValue($curr);
+		$this->currency = \Znojil\Comgate\Internal\Enum::toStringValue($currency);
 	}
 
 	public function isTestable(): bool{
@@ -26,7 +26,7 @@ final class AppleDomainAssociationRequest extends BaseRequest{
 	}
 
 	public function getData(): array{
-		return $this->buildData(['curr' => $this->curr]);
+		return $this->buildData(['currency' => $this->currency]);
 	}
 
 	public function createResponse(\Psr\Http\Message\ResponseInterface $response): string{
